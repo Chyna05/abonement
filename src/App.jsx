@@ -27,9 +27,30 @@ function getStatus(c) {
   return { text: 'Активен', cls: 'ok' }
 }
 
+function normalizePhone(p) {
+  let d = (p || '').replace(/\D/g, '')
+  if (d.length === 11 && d.startsWith('8')) d = '7' + d.slice(1)
+  if (d.length === 10) d = '7' + d
+  return d
+}
+
+function reminderText(c) {
+  const expired = c.left === 0 || (c.until && c.until < today())
+  if (expired) {
+    return `Здравствуйте, ${c.name}! Ваш абонемент закончился. Хотите продлить?`
+  }
+  return `Здравствуйте, ${c.name}! У вас осталось занятий: ${c.left}. Продлим абонемент?`
+}
+
+function whatsappLink(c) {
+  const phone = normalizePhone(c.phone)
+  return `https://wa.me/${phone}?text=${encodeURIComponent(reminderText(c))}`
+}
+
 export default function App() {
   const [clients, setClients] = useState(load)
   const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
   const [total, setTotal] = useState(8)
   const [until, setUntil] = useState('')
   const [search, setSearch] = useState('')
@@ -44,9 +65,17 @@ export default function App() {
     const count = Number(total)
     setClients([
       ...clients,
-      { id: Date.now(), name: name.trim(), total: count, left: count, until },
+      {
+        id: Date.now(),
+        name: name.trim(),
+        phone: phone.trim(),
+        total: count,
+        left: count,
+        until,
+      },
     ])
     setName('')
+    setPhone('')
     setTotal(8)
     setUntil('')
   }
@@ -73,6 +102,12 @@ export default function App() {
     )
   }
 
+  function editPhone(c) {
+    const p = prompt('Телефон клиента (например, +7 777 123 45 67):', c.phone || '')
+    if (p === null) return
+    setClients(clients.map((x) => (x.id === c.id ? { ...x, phone: p.trim() } : x)))
+  }
+
   function remove(id) {
     if (confirm('Удалить клиента?')) {
       setClients(clients.filter((c) => c.id !== id))
@@ -95,6 +130,15 @@ export default function App() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Например, Айгерим"
+          />
+        </label>
+        <label>
+          Телефон (для напоминаний в WhatsApp)
+          <input
+            type="tel"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="+7 777 123 45 67"
           />
         </label>
         <label>
@@ -135,6 +179,8 @@ export default function App() {
 
       {shown.map((c) => {
         const s = getStatus(c)
+        const needsReminder = s.cls !== 'ok'
+        const hasPhone = normalizePhone(c.phone).length >= 10
         return (
           <div className="card client" key={c.id}>
             <div>
@@ -143,12 +189,28 @@ export default function App() {
                 Осталось {c.left} из {c.total}
                 {c.until && ` · до ${c.until}`}
               </div>
+              {c.phone && <div className="muted">{c.phone}</div>}
               <span className={`badge ${s.cls}`}>{s.text}</span>
             </div>
             <div className="actions">
               <button onClick={() => attend(c.id)} disabled={c.left === 0}>
                 Был на занятии
               </button>
+              {needsReminder && hasPhone && (
+                <a
+                  className="btn whatsapp"
+                  href={whatsappLink(c)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Напомнить
+                </a>
+              )}
+              {!hasPhone && (
+                <button className="ghost" onClick={() => editPhone(c)}>
+                  Телефон
+                </button>
+              )}
               <button className="ghost" onClick={() => renew(c)}>
                 Продлить
               </button>
