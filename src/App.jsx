@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 const KEY = 'abonement-clients'
 
@@ -54,6 +54,8 @@ export default function App() {
   const [total, setTotal] = useState(8)
   const [until, setUntil] = useState('')
   const [search, setSearch] = useState('')
+  const [toast, setToast] = useState(null)
+  const timer = useRef(null)
 
   useEffect(() => {
     localStorage.setItem(KEY, JSON.stringify(clients))
@@ -72,6 +74,7 @@ export default function App() {
         total: count,
         left: count,
         until,
+        visits: [],
       },
     ])
     setName('')
@@ -80,12 +83,31 @@ export default function App() {
     setUntil('')
   }
 
-  function attend(id) {
+  function attend(c) {
+    if (c.left === 0) return
     setClients(
-      clients.map((c) =>
-        c.id === id && c.left > 0 ? { ...c, left: c.left - 1 } : c
+      clients.map((x) =>
+        x.id === c.id
+          ? { ...x, left: x.left - 1, visits: [...(x.visits || []), today()] }
+          : x
       )
     )
+    setToast({ id: c.id, name: c.name })
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setToast(null), 6000)
+  }
+
+  function undo() {
+    if (!toast) return
+    setClients(
+      clients.map((x) =>
+        x.id === toast.id
+          ? { ...x, left: x.left + 1, visits: (x.visits || []).slice(0, -1) }
+          : x
+      )
+    )
+    clearTimeout(timer.current)
+    setToast(null)
   }
 
   function renew(c) {
@@ -181,6 +203,7 @@ export default function App() {
         const s = getStatus(c)
         const needsReminder = s.cls !== 'ok'
         const hasPhone = normalizePhone(c.phone).length >= 10
+        const lastVisit = c.visits && c.visits[c.visits.length - 1]
         return (
           <div className="card client" key={c.id}>
             <div>
@@ -189,11 +212,14 @@ export default function App() {
                 Осталось {c.left} из {c.total}
                 {c.until && ` · до ${c.until}`}
               </div>
+              {lastVisit && (
+                <div className="muted">Последнее занятие: {lastVisit}</div>
+              )}
               {c.phone && <div className="muted">{c.phone}</div>}
               <span className={`badge ${s.cls}`}>{s.text}</span>
             </div>
             <div className="actions">
-              <button onClick={() => attend(c.id)} disabled={c.left === 0}>
+              <button onClick={() => attend(c)} disabled={c.left === 0}>
                 Был на занятии
               </button>
               {needsReminder && hasPhone && (
@@ -221,6 +247,13 @@ export default function App() {
           </div>
         )
       })}
+
+      {toast && (
+        <div className="toast">
+          <span>Отмечено: {toast.name}</span>
+          <button onClick={undo}>Отменить</button>
+        </div>
+      )}
     </div>
   )
 }
