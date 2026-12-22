@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect} from 'react'
 
 const KEY = 'abonement-clients'
 
@@ -54,8 +54,19 @@ export default function App() {
   const [total, setTotal] = useState(8)
   const [until, setUntil] = useState('')
   const [search, setSearch] = useState('')
-  const [toast, setToast] = useState(null)
-  const timer = useRef(null)
+    const [toast, setToast] = useState(null)
+  const [secs, setSecs] = useState(6)
+
+  useEffect(() => {
+    if (!toast) return
+    setSecs(6)
+    const t = setInterval(() => setSecs((s) => s - 1), 1000)
+    return () => clearInterval(t)
+  }, [toast])
+
+  useEffect(() => {
+    if (toast && secs <= 0) setToast(null)
+  }, [secs, toast])
 
   useEffect(() => {
     localStorage.setItem(KEY, JSON.stringify(clients))
@@ -92,9 +103,7 @@ export default function App() {
           : x
       )
     )
-    setToast({ id: c.id, name: c.name })
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => setToast(null), 6000)
+        setToast({ id: c.id, name: c.name, key: Date.now() })
   }
 
   function undo() {
@@ -106,7 +115,6 @@ export default function App() {
           : x
       )
     )
-    clearTimeout(timer.current)
     setToast(null)
   }
 
@@ -248,10 +256,11 @@ export default function App() {
         )
       })}
 
-      {toast && (
-        <div className="toast">
+            {toast && (
+        <div className="toast" key={toast.key}>
           <span>Отмечено: {toast.name}</span>
-          <button onClick={undo}>Отменить</button>
+          <button onClick={undo}>Отменить · {secs}</button>
+          <div className="toast-bar" />
         </div>
       )}
     </div>

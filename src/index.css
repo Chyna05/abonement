@@ -114,3 +114,18 @@ button.ghost { background: #eceef1; color: #444; }
   padding: 6px 14px;
   font-weight: 600;
 }
+.toast { overflow: hidden; }
+
+.toast-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: #818cf8;
+  animation: toast-shrink 6s linear forwards;
+}
+
+@keyframes toast-shrink {
+  from { width: 100%; }
+  to { width: 0; }
+}
