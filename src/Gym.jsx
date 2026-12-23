@@ -89,7 +89,7 @@ export default function Gym() {
         padding: 24,
         marginBottom: 20
       }}>
-        <h1>Наш зал</h1>
+        <h1>Corner Boxing Club</h1>
         <p>Расписание, часы работы и тарифы</p>
       </header>
 
