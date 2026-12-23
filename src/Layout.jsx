@@ -1,3 +1,5 @@
+import Trainers from './Trainers.jsx'
+import Gym from './Gym.jsx'
 import { useState } from 'react'
 import { supabase } from './supabase'
 import App from './App.jsx'
@@ -5,7 +7,9 @@ import Plans from './Plans.jsx'
 import { loadSettings, saveSettings, DEFAULTS } from './settings'
 
 const PAGES = [
+  { id: 'gym', label: 'Зал', icon: '🥊' },
   { id: 'clients', label: 'Клиенты', icon: '👥' },
+  { id: 'trainers', label: 'Тренеры', icon: '🥊' },
   { id: 'plans', label: 'Мои абонементы', icon: '🎫' },
   { id: 'account', label: 'Мой аккаунт', icon: '👤' },
   { id: 'settings', label: 'Настройки', icon: '⚙️' },
@@ -102,7 +106,7 @@ function Settings({ onSaved }) {
 }
 
 export default function Layout({ session }) {
-  const [page, setPage] = useState('clients')
+  const [page, setPage] = useState('gym')
   const [studio, setStudio] = useState(loadSettings().studio)
 
   return (
@@ -128,7 +132,9 @@ export default function Layout({ session }) {
       </aside>
 
       <main className="content">
+        {page === 'gym' && <Gym />}
         {page === 'clients' && <App />}
+        {page === 'trainers' && <Trainers />}
         {page === 'plans' && <Plans />}
         {page === 'account' && <Account session={session} />}
         {page === 'settings' && (

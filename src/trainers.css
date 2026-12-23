@@ -1,0 +1,140 @@
+.trainers-page {
+  max-width: 1000px;
+  margin: auto;
+  padding: 28px 20px 90px;
+}
+
+.trainers-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.trainers-head h1 {
+  margin: 0;
+  font-size: 36px;
+}
+
+.trainers-head p {
+  color: #64748b;
+  margin: 5px 0;
+}
+
+.trainer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.trainer-card {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+  color: #17232f;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+}
+
+.trainer-card.chosen {
+  border-color: #da472c;
+}
+
+.trainer-avatar {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: #17232f;
+  color: white;
+  font-size: 22px;
+}
+
+.trainer-card strong {
+  font-size: 19px;
+}
+
+.trainer-card span,
+.trainer-card small {
+  color: #64748b;
+}
+
+.trainer-box {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.trainer-box h2 {
+  margin-top: 0;
+  font-size: 24px;
+}
+
+.trainer-box label {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.trainer-box input,
+.trainer-box textarea {
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.trainer-box textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.trainer-text {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.booking-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 14px 0;
+}
+
+.booking-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cancel-booking {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+@media (max-width: 600px) {
+  .trainers-page {
+    padding: 16px 12px 90px;
+  }
+
+  .trainer-grid,
+  .booking-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-row {
+    flex-wrap: wrap;
+  }
+}
