@@ -1,0 +1,230 @@
+.gym-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 90px;
+  color: #20242b;
+}
+
+.gym-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #17191e, #343942);
+  color: white;
+  padding: 36px 28px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+}
+
+.gym-hero::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 300px;
+  right: -45px;
+  top: -60px;
+  background: #dc4935;
+  transform: rotate(25deg);
+  opacity: .75;
+  pointer-events: none;
+}
+
+.gym-kicker {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #ff806a;
+}
+
+.gym-hero h1 {
+  font-size: 42px;
+  margin: 8px 0;
+  color: white;
+}
+
+.gym-hero p {
+  margin: 0;
+  color: #d1d5db;
+  position: relative;
+  z-index: 1;
+}
+
+.gym-section {
+  background: white;
+  border: 1px solid #e0e3e8;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.gym-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.gym-section h2 {
+  font-size: 23px;
+  margin: 0;
+}
+
+.hours-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hour-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #f3f5f7;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.hour-item span,
+.gym-muted {
+  color: #667085;
+  font-size: 14px;
+}
+
+.hour-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.gym-page input,
+.gym-page select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #d4d9e0;
+  background: #fff;
+  color: #20242b;
+  border-radius: 9px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.day-group {
+  margin-top: 20px;
+}
+
+.day-group h3 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.class-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.class-time {
+  background: #fce8e4;
+  color: #a83222;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.class-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.class-info small {
+  display: block;
+  margin-top: 4px;
+  color: #667085;
+}
+
+.gym-secondary {
+  background: #edf0f3;
+  color: #374151;
+  font-size: 13px;
+  padding: 8px 10px;
+}
+
+.gym-form {
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f3f5f7;
+}
+
+.gym-form h3 {
+  margin-top: 0;
+}
+
+.gym-form label {
+  margin-bottom: 12px;
+}
+
+.gym-form button {
+  background: #c83e2c;
+  color: white;
+}
+
+.tariff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tariff-card {
+  border: 1px solid #e0e3e8;
+  border-top: 4px solid #c83e2c;
+  border-radius: 12px;
+  padding: 18px;
+  background: #f9fafb;
+}
+
+.tariff-card h3 {
+  margin: 0 0 10px;
+}
+
+.tariff-price {
+  font-size: 26px;
+  font-weight: 800;
+  color: #b53625;
+}
+
+.tariff-card p {
+  margin: 8px 0;
+  color: #475467;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .gym-page {
+    padding: 16px 12px 85px;
+  }
+
+  .gym-section {
+    padding: 14px;
+  }
+
+  .gym-hero {
+    padding: 24px 18px;
+  }
+
+  .gym-hero h1 {
+    font-size: 32px;
+  }
+
+  .hours-grid,
+  .tariff-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .class-row {
+    flex-wrap: wrap;
+  }
+}
