@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import ClientDashboard from './ClientDashboard'
 import { loadSettings } from './settings'
 import { loadPlans } from './plans'
 
@@ -216,96 +217,8 @@ export default function App() {
   )
 
   return (
-    <div className="app">
-      <div className="page-head">
-        <h1>Клиенты</h1>
-        <button className="add-btn" onClick={openForm}>
-          + Новый абонемент
-        </button>
-      </div>
-
-      <h2>Все клиенты ({clients.length})</h2>
-
-      {clients.length > 0 && (
-        <input
-          className="search"
-          placeholder="Поиск по имени, телефону или почте"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      )}
-
-      {clients.length === 0 && (
-        <p className="muted">
-          Пока никого нет. Нажмите «+ Новый абонемент», чтобы добавить первого
-          клиента.
-        </p>
-      )}
-      {clients.length > 0 && shown.length === 0 && (
-        <p className="muted">Никого не найдено.</p>
-      )}
-
-      {shown.map((c) => {
-        const s = getStatus(c)
-        const needsReminder = s.cls !== 'ok'
-        const hasPhone = normalizePhone(c.phone).length >= 10
-        const lastVisit = c.visits && c.visits[c.visits.length - 1]
-        const personal = [
-          c.birthDate && `Родился(ась): ${fmt(c.birthDate)}`,
-          c.gender,
-        ]
-          .filter(Boolean)
-          .join(' · ')
-        return (
-          <div className="card client" key={c.id}>
-            <div>
-              <strong>{fullName(c)}</strong>
-              {c.planName && <div className="muted">{c.planName}</div>}
-              <div className="muted">
-                Осталось {c.left} из {c.total}
-                {c.until && ` · до ${fmt(c.until)}`}
-              </div>
-              {lastVisit && (
-                <div className="muted">Последнее занятие: {fmt(lastVisit)}</div>
-              )}
-              {c.phone && <div className="muted">{c.phone}</div>}
-              {c.email && <div className="muted">{c.email}</div>}
-              {personal && <div className="muted">{personal}</div>}
-              {c.regDate && (
-                <div className="muted">Регистрация: {fmt(c.regDate)}</div>
-              )}
-              <span className={`badge ${s.cls}`}>{s.text}</span>
-            </div>
-            <div className="actions">
-              <button onClick={() => attend(c)} disabled={c.left === 0}>
-                Был на занятии
-              </button>
-              {needsReminder && hasPhone && (
-                <a
-                  className="btn whatsapp"
-                  href={whatsappLink(c)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Напомнить
-                </a>
-              )}
-              {!hasPhone && (
-                <button className="ghost" onClick={() => editPhone(c)}>
-                  Телефон
-                </button>
-              )}
-              <button className="ghost" onClick={() => renew(c)}>
-                Продлить
-              </button>
-              <button className="ghost" onClick={() => remove(c.id)}>
-                Удалить
-              </button>
-            </div>
-          </div>
-        )
-      })}
-
+    <div>
+      <ClientDashboard {...{ clients, shown, search, setSearch, openForm, getStatus, fullName, fmt, today, attend, renew, remove, editPhone, normalizePhone, whatsappLink }} />
       {showForm && (
         <div className="modal-backdrop" onClick={() => setShowForm(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
